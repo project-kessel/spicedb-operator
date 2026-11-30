@@ -10,7 +10,7 @@ metadata:
     pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch == "main"
   creationTimestamp:
   labels:
-    appstudio.openshift.io/application: kessel-relations
+    appstudio.openshift.io/application: kessel-spicedb-operator
     appstudio.openshift.io/component: spicedb-operator
     pipelines.appstudio.openshift.io/type: build
   name: spicedb-operator-on-pull-request
