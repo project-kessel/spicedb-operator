@@ -1,5 +1,5 @@
 # Build stage -- the Go toolchain embeds the validated FIPS module in all binaries automatically.
-FROM registry.access.redhat.com/hi/go:1.26.5-fips AS builder
+FROM registry.access.redhat.com/hi/go:1.26.5-fips@sha256:b0dcdd82c2812d8db1059b4c13345afe62ae719136ce5dc759a9fc3743e8f6cb AS builder
 
 WORKDIR /go/src/app
 
@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build --mount=type=cache,target=/g
     go build -ldflags="-X 'github.com/authzed/spicedb-operator/pkg/version.Version=${VERSION}'" -o /usr/local/bin/spicedb-operator ./cmd/...
 
 # Runtime stage -- set GODEBUG so the binary runs in FIPS mode.
-FROM registry.access.redhat.com/hi/core-runtime:2.42-openssl-fips
+FROM registry.access.redhat.com/hi/core-runtime:2.42-openssl-fips@sha256:f7f2e5701207c29fcd19b4cad6db454150c2b99baaeaa15a4d7785fcf8846fcd
 
 WORKDIR /
 

@@ -1,16 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["helpers:pinGitHubActionDigests"],
   "enabledManagers": [
     "github-actions",
     "tekton",
     "dockerfile"
   ],
-
-  "ignorePaths": [
-    ".github/workflows/build-test.yaml",
-    ".github/workflows/lint.yaml",
-    "Dockerfile",
-    "Dockerfile.release"
+  "dockerfile": {
+    "pinDigests": true
+  },
+  "includePaths": [
+    ".github/workflows/tag-release.yaml",
+    ".tekton/**",
+    "Dockerfile.openshift"
   ],
   "packageRules": [
     {
