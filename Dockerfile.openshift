@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build --mount=type=cache,target=/g
     go build -ldflags="-X 'github.com/authzed/spicedb-operator/pkg/version.Version=${VERSION}'" -o /usr/local/bin/spicedb-operator ./cmd/...
 
 # Runtime stage -- set GODEBUG so the binary runs in FIPS mode.
-FROM registry.access.redhat.com/hi/core-runtime:2.42-openssl-fips@sha256:f7f2e5701207c29fcd19b4cad6db454150c2b99baaeaa15a4d7785fcf8846fcd
+FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips@sha256:9df4ea446bca838eee1e6404ecac12c1824c0a2f1945aaf6f5b720f2188339b0
 
 WORKDIR /
 
